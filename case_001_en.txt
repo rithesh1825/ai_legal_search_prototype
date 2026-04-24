@@ -1,0 +1,8 @@
+Case Title: Ramesh v. State of Maharashtra
+Date: 12/03/2018
+Court: Bombay High Court
+Jurisdiction: Maharashtra
+
+This is a short dummy summary about a dispute concerning tenancy and eviction. The plaintiff claimed that the eviction notice violated statutory procedure. The court analyzed contract terms and statutory notice requirements and provided a judgment ordering a fresh hearing.
+
+Decision: Eviction notice set aside; matter remanded for fresh hearing.

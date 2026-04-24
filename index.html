@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+  <form action="/search" method="post" class="search-form">
+    <input name="query" placeholder="Search for cases, e.g., 'landlord eviction mumbai'" required>
+    <select name="jurisdiction">
+      <option value="">All jurisdictions</option>
+      {% for j in jurisdictions %}
+        <option value="{{ j }}">{{ j }}</option>
+      {% endfor %}
+    </select>
+    <select name="language">
+      <option value="">All languages</option>
+      {% for code, label in languages %}
+        <option value="{{ code }}">{{ label }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">Search</button>
+  </form>
+  <section class="instructions">
+    <h3>Quick tips</h3>
+    <ul>
+      <li>Try natural language queries like: "compensation for workplace injury"</li>
+      <li>Filter by jurisdiction (state/court) to narrow results</li>
+      <li>Supports cross-lingual search in English, Hindi, and Marathi</li>
+    </ul>
+  </section>
+{% endblock %}

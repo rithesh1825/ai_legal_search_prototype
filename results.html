@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="results-header">
+    <h2>Results for "{{ query }}"</h2>
+  </div>
+
+  {% if results %}
+    <ul class="results">
+      {% for r in results %}
+        <li>
+          <a href="/case/{{ r.id }}?lang={{ search_lang or r.language }}">
+            <strong>{{ r.title }}</strong>
+            <div class="meta">{{ r.court }} • {{ r.jurisdiction }} • Lang: {{ r.language }} • Score: {{ r.score }}</div>
+            <p>{{ r.snippet }}...</p>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No relevant results found for your query.</p>
+  {% endif %}
+  
+  <a href="/" class="back-link">← New Search</a>
+{% endblock %}

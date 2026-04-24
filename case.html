@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+  <article>
+    <h2>{{ display.title }}</h2>
+    <div class="meta">{{ case.court }} • {{ case.jurisdiction }} • Date: {{ case.date }}</div>
+    
+    <div class="lang-switcher">
+      <strong>View in:</strong>
+      {% for lang in available_languages %}
+        {% if lang.code == current_lang %}
+          <span>{{ lang.name }}</span>
+        {% else %}
+          <a href="/case/{{ case.id }}?lang={{ lang.code }}">{{ lang.name }}</a>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <section>
+      <h3>Displaying in {{ display.lang_name }}</h3>
+      <pre>{{ display.text }}</pre>
+    </section>
+
+  </article>
+  <a href="/" class="back-link">← Back to Search</a>
+{% endblock %}

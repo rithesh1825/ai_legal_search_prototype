@@ -1,0 +1,1 @@
+# ai_legal_search_prototype
